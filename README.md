@@ -9,6 +9,10 @@ Switch outfits, weapon appearances, and custom meshes **in game** without replac
 [Install the loader](Documentation/02-ModLoader-Installation.md) · [Download presets v0.8.2](Presets/DSMS_Official_Presets_v0.8.2.zip) · [Make your first preset](Documentation/04-Creating-JSON-presets.md)
 
 > [!IMPORTANT]
+> Download the latest JSON preset pack [Here](Presets/DSMS_Official_Presets_v0.8.2.zip) (**v0.8.2**).
+>
+> **Older versions:** [v0.8.1](Presets/DSMS_Official_Presets_v0.8.1.zip) | [v0.8.0](Presets/DSMS_Official_Presets_v0.8.0.zip) | [v0.7.2](Presets/DSMS_Official_Presets_v0.7.2.zip) | [v0.7.1](Presets/DSMS_Official_Presets_v0.7.1.zip) | [v0.7.0](Presets/DSMS_Official_Presets_v0.7.0.zip)
+>
 > The preset ZIP is **not the loader**. Get the runtime separately from [GitHub Releases](https://github.com/Hoverbike51/DSMS-ModLoader/releases) or [AyakaMods](https://ayakamods.com/mods/dsms-mod-loader.3661/). Check the version on the download page; the preset pack can ship ahead of a runtime mirror. Do not assume an older runtime or database PAK includes the latest DLC-specific behavior and icons.
 
 ![DSMS Mod Loader in game with the gold-and-parchment theme](Previews/DSMS-Patreon-Theme-Preview.png)
