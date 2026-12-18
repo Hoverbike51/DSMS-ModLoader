@@ -3,6 +3,8 @@
 
 ## Choose the smallest suitable JSON variant
 
+Start from an existing working profile or the [JSON-only walkthrough](04-Creating-JSON-presets.md). ExampleAuthor paths and example IDs below are placeholders; the JSON syntax does not supply the assets. The v0.8.2 pack is a source of examples with real shipped object paths. Do not copy its UniqueID into an active duplicate.
+
 Do not copy every optional property into every preset. Start with the smallest variant that solves the asset's real structure.
 
 | Asset structure or correction | Recommended variant |
@@ -54,7 +56,7 @@ A retexture preset still needs a valid `BodyPath`. Point it to the original body
     }
   ],
 
-  "IconPath": "/Game/MODS/ExampleAuthor/Astria_Red/Textures/T_Astria_Red_Icon.T_Astria_Red_Icon"
+  "CharacterIconPath": "/Game/MODS/ExampleAuthor/Astria_Red/Textures/T_Astria_Red_Icon.T_Astria_Red_Icon"
 }
 ```
 
@@ -89,7 +91,7 @@ Use `WeaponMaterialsOnly: true` when the original weapon geometry must remain un
     }
   ],
 
-  "IconPath": "/Game/MODS/ExampleAuthor/Theresia_Gold/Textures/T_Theresia_Gold_Icon.T_Theresia_Gold_Icon"
+  "WeaponIconPath": "/Game/MODS/ExampleAuthor/Theresia_Gold/Textures/T_Theresia_Gold_Icon.T_Theresia_Gold_Icon"
 }
 ```
 
@@ -117,7 +119,7 @@ For a single detected weapon component, use `WeaponPath`:
       "MaterialPath": "/Game/MODS/ExampleAuthor/CustomSword/Materials/MI_CustomSword.MI_CustomSword"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/CustomSword/Textures/T_CustomSword_Icon.T_CustomSword_Icon"
+  "WeaponIconPath": "/Game/MODS/ExampleAuthor/CustomSword/Textures/T_CustomSword_Icon.T_CustomSword_Icon"
 }
 ```
 
@@ -158,7 +160,7 @@ For a chained or multi-part weapon, every entry needs a unique `ComponentMatch` 
       "MaterialPath": "/Game/MODS/ExampleAuthor/Astria_WP/Materials/MI_Astria_WP.MI_Astria_WP"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/Astria_WP/Textures/T_Astria_WP_Icon.T_Astria_WP_Icon"
+  "WeaponIconPath": "/Game/MODS/ExampleAuthor/Astria_WP/Textures/T_Astria_WP_Icon.T_Astria_WP_Icon"
 }
 ```
 
@@ -205,11 +207,17 @@ Use an auxiliary mesh for a separate hair, head, cape, cloth or similar componen
       "MaterialPath": "/Game/MODS/ExampleAuthor/SplitCostume/Materials/MI_SplitSkin.MI_SplitSkin"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/SplitCostume/Textures/T_SplitCostume_Icon.T_SplitCostume_Icon"
+  "CharacterIconPath": "/Game/MODS/ExampleAuthor/SplitCostume/Textures/T_SplitCostume_Icon.T_SplitCostume_Icon"
 }
 ```
 
 The auxiliary mesh must be compatible with the leader pose used by the target character. A Physics Asset does not repair an incompatible skeleton or bone hierarchy.
+
+## Overlay, auxiliary components, and dedicated outlines
+
+- **BodyOverlayMaterialPath** applies an overlay Material Instance to the existing body. It does not create a second mesh. The v0.8.2 Aria Bunny presets demonstrate the overlay alongside a dedicated outline; omit it when your mod does not need it and check that switching back restores the original overlay.
+- **AuxiliarySpawnOnly** requests a separate auxiliary component instead of reusing a native one. Some shipped variants use it for an accessory. Validate the accessory attachment and cleanup across character and map changes.
+- A dedicated outline mesh is not a second normally shaded body. Match every outline material slot, and don't use a full-body duplicate to hide a UV or material problem.
 
 ## 5.5 Hide a native outline and install a dedicated body outline
 
@@ -263,7 +271,7 @@ Some characters keep their outline in a separate Skeletal Mesh Component. Replac
       "MaterialPath": "/Game/MODS/ExampleAuthor/OutlineCostume/Materials/MI_OutlineCostume_Skin.MI_OutlineCostume_Skin"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/OutlineCostume/Textures/T_OutlineCostume_Icon.T_OutlineCostume_Icon"
+  "CharacterIconPath": "/Game/MODS/ExampleAuthor/OutlineCostume/Textures/T_OutlineCostume_Icon.T_OutlineCostume_Icon"
 }
 ```
 
@@ -302,7 +310,7 @@ Some Pawns have a persistent secondary body or outline component that must recei
       "MaterialPath": "/Game/MODS/ExampleAuthor/LinkedCostume/Materials/MI_LinkedCostume.MI_LinkedCostume"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/LinkedCostume/Textures/T_LinkedCostume_Icon.T_LinkedCostume_Icon"
+  "CharacterIconPath": "/Game/MODS/ExampleAuthor/LinkedCostume/Textures/T_LinkedCostume_Icon.T_LinkedCostume_Icon"
 }
 ```
 
@@ -337,7 +345,7 @@ Create two independent JSON files with different `UniqueID` values. The safest n
       "MaterialPath": "/Game/MODS/ExampleAuthor/SpecialCostume/Materials/MI_SpecialCostume_NoMask.MI_SpecialCostume_NoMask"
     }
   ],
-  "IconPath": "/Game/MODS/ExampleAuthor/SpecialCostume/Textures/T_SpecialCostume_NoMask_Icon.T_SpecialCostume_NoMask_Icon"
+  "CharacterIconPath": "/Game/MODS/ExampleAuthor/SpecialCostume/Textures/T_SpecialCostume_NoMask_Icon.T_SpecialCostume_NoMask_Icon"
 }
 ```
 
@@ -461,7 +469,7 @@ Some presets use a standard mesh for the body and face, as well as a body and fa
 
 ## 5.9 Face materials and Morph Target variants
 
-The complete example in section 10.1 already demonstrates all supported face/body customization fields:
+The complete example in the [Unreal guide](EXTRA/Unreal-Route-Full.md#101-custom-costume-authoring-example) already demonstrates all supported face/body customization fields:
 
 - `FaceClearMaterialOverrides` and `FaceMaterials` for makeup, eyes and face materials.
 - `FaceMorphTargets` for one or several face Morph Targets.
@@ -471,6 +479,7 @@ The complete example in section 10.1 already demonstrates all supported face/bod
 Both Morph Target arrays accept several entries, with unique names and values from `Min` to `Max`:
 
 ```json
+{
   "FaceMorphTargets": [
     {"MorphName": "face_morph_name",
       "Value": 1.0,
@@ -488,7 +497,8 @@ Both Morph Target arrays accept several entries, with unique names and values fr
       "Max": 3.0,
       "Locked": false
     }
-  ],
+  ]
+}
 ```
 
 The fragment above documents the two arrays; it is not a complete preset by itself. Omit an unused array or use an empty array. Never publish Morph Target names that do not exist on the selected mesh.
@@ -512,8 +522,8 @@ The fragment above documents the two arrays; it is not a complete preset by itse
 | `AuxiliaryMeshPath` | Full Skeletal Mesh object path | Loads one separate hair, head or cloth mesh on the available auxiliary follower component. Use `BodyOutlinePath` for the primary body outline. |
 | `AuxiliaryPhysicsAssetPath` | Full Physics Asset object path | Assigns costume-specific physics to the auxiliary mesh. |
 | `AuxiliaryMaterials` | Material override array | Applies zero-based material slots to the auxiliary mesh. |
-| `HiddenComponentMeshMatches` | Array of exact strings | Hides matching native secondary Skeletal Mesh Components and restores their state during the next preset transition. |
-| `LinkedBodyComponentMeshMatches` | Array of exact strings | Finds persistent secondary body components that need a replacement mesh. |
+| `HiddenComponentMeshMatches` | Array of literal match strings | Hides matching native secondary Skeletal Mesh Components and restores their state during the next preset transition. |
+| `LinkedBodyComponentMeshMatches` | Array of literal match strings | Matches secondary components by name/path. Use a uniquely identifying substring from the log. |
 | `LinkedBodyReplacementPath` | Full Skeletal Mesh object path | Supplies the dedicated mesh for linked components; without it, DSMS uses `BodyPath`. |
 | `FacePath` | Full Skeletal Mesh object path | Optional secondary face mesh. Omit the property when the character does not use it. |
 | `FaceMorphTargets` | Array of name/value objects | Applies face Morph Targets after the face mesh is installed. |
@@ -533,4 +543,4 @@ The fragment above documents the two arrays; it is not a complete preset by itse
 
 ---
 
-[← Guide Home](https://github.com/Hoverbike51/DSMS-ModLoader) · [← Previous](04-Creating-JSON-presets.md) · [Next →](06-Troubleshooting.md)
+[Guide home](../README.md)

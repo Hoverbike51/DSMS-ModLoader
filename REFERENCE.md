@@ -1,85 +1,20 @@
-# Reference Locations
+# v0.8.2 path and shortcut reference
 
-## DSMS-Mod Loader version
+All disk paths below are relative to the **game root**, the Steam folder containing `DS`.
 
-```text
-0.7.0
-```
+| Purpose | Path or value |
+| --- | --- |
+| UE4SS executable folder | `DS\Binaries\Win64\` |
+| Runtime Lua | `DS\Binaries\Win64\ue4ss\Mods\HMVDSMeshSelector\Scripts\main.lua` |
+| Runtime log | `DS\Binaries\Win64\ue4ss\UE4SS.log` |
+| UI LogicMod | `DS\Content\Paks\LogicMods\HMV_DS_MeshSelector_UI.pak` |
+| Shared icon database | `DS\Content\Paks\~mods\DSMS_HMV_899_DATABASE.pak` |
+| Custom asset PAK | `DS\Content\Paks\~mods\DSMS_YourMod.pak` |
+| Loose JSON v3 profile | `DS\Content\Paks\~mods\HMV_DS_SELECTOR\YourName\DSMS-YourPreset.json` |
+| Temporarily disabled profile | `DSMS-YourPreset.json.disabled` |
+| Open/close menu after a map loads | **F5** |
+| Rescan JSON | **F6** |
 
-### JSON schema
+Unreal object paths are **not Windows paths**: `/Game/MODS/YourName/MyMod/Mesh/SK_MyMesh.SK_MyMesh` maps to a package below the project's `Content/MODS/YourName/MyMod/`. Preserve case, and use the exact object name. Generated Blueprint class paths normally end with `_C`.
 
-```text
-Version 3
-```
-
-### JSON filename prefix:
-```text
-DSMS-
-```
-
-### Loose JSON library root
-
-```text
-DS\Content\Paks\~mods\HMV_DS_SELECTOR\
-```
-
-### PAK filename prefix
-
-```text
-DSMS_
-```
-
-### Final PAK installation folder:
-
-```text
-DragonSword  Awakening\DS\Content\Paks\~mods\
-```
-
-### Blueprint LogicMod:
-
-```text
-DS\Content\Paks\LogicMods\HMV_DS_MeshSelector_UI.pak
-```
-
-### Custom Asset Organization
-
-All custom assets must be authored below a unique `/Game/MODS/` namespace.
-
-Required structure:
-
-```text
-/Game/MODS/Mod_Author/Mod_Name/
-/Game/MODS/Mod_Author/Mod_Name/Mesh/
-/Game/MODS/Mod_Author/Mod_Name/Materials/
-/Game/MODS/Mod_Author/Mod_Name/Textures/
-/Game/MODS/Mod_Author/Mod_Name/Icons/
-```
-
-On Unreal project, `/Game/` corresponds to the project's `Content` directory:
-
-```text
-Project/Content/MODS/Mod_Author/Mod_Name/
-Project/Content/MODS/Mod_Author/Mod_Name/Mesh/
-Project/Content/MODS/Mod_Author/Mod_Name/Materials/
-Project/Content/MODS/Mod_Author/Mod_Name/Textures/
-Project/Content/MODS/Mod_Author/Mod_Name/Icons/
-```
-
-Example:
-
-```text
-Content/
-`-- MODS/
-    `-- HoverMODSVault/
-        `-- Astria_Red_Swimsuit/
-            |-- Mesh/
-            |   `-- SK_Astria_Red_Swimsuit
-            |-- Materials/
-            |   |-- MI_Astria_Red_Swimsuit
-            |   `-- MI_Astria_Red_Skin
-            `-- Textures/
-            |   |-- T_Astria_Red_Swimsuit_D
-            |   `-- T_Astria_Red_Swimsuit_N
-            `-- Icons/
-                `-- T_Icon
-```
+[Install the loader](Documentation/02-ModLoader-Installation.md) · [Unreal project and PAK setup](Documentation/EXTRA/Unreal-Route-Full.md)

@@ -1,20 +1,13 @@
-> [!IMPORTANT]
-> Do not bundle UE4SS, DSMS-ModLoader and scripts in your mod! Prefer linking users to the official dependency pages.
-# Creating JSON v3 Presets 
+# Create your first JSON v3 preset
 
-Start from:
+## Start with a working, JSON-only example
 
-```text
-HMV_DS_SELECTOR/_EXAMPLES/DSMS-Costume-Template.json.example
-```
+1. Confirm the [official presets work](03-Installing-presets.md) before authoring.
+2. Save [the Aria weapon smoke-test template](../Examples/DSMS-YourName-Aria-Weapon-SmokeTest.json.example) as `DSMS-YourName-Aria-Weapon-SmokeTest.json` under `HMV_DS_SELECTOR/YourName/`. Replace `yourname` in `UniqueID` so it cannot collide with another author's file.
+3. In a playable world, select **Aria**, press **F6**, then **F5** and choose **Weapon → Aria - Weapon Smoke Test [Example]**. It reuses Aria's default bow and material from the official pack, so expect a new menu entry, not a new visual. Check the log for successful application.
+4. To make your first visible mod, start from this working preset. Swap only the verified mesh or only the material slots. If you add your own assets, follow the [Unreal 5.3 PAK workflow](EXTRA/Unreal-Route-Full.md). Reuse original game object paths where appropriate; don't redistribute game assets.
 
-Save your completed copy with a unique filename beginning with `DSMS-` and ending in `.json`.
-
-Example:
-
-```text
-DSMS-HMV_Awaken_Lute_Costume_Base.json
-```
+The example uses native game assets and needs only the loader's shared icon database, not an additional custom PAK. Everything below using `ModAuthor`, `ExampleAuthor`, or `ModName` is an **authoring example**: replace those paths with actual cooked assets before testing. The official v0.8.2 ZIP does not contain an `_EXAMPLES` folder.
 
 ## 4.1 Complete JSON v3 template
 
@@ -192,7 +185,6 @@ Use `CUSTOM` for a playable-custom character replacement.
 > `Castella Custom Body` will be in `CUSTOM` category, or `COSTUME`, it's up to you. \
 > `Any custom characters` will be in `CUSTOM` category, since these are characters that do not even exist in the base game.
 
-#### I know this might seem a little confusing, but once I figure out a better layout, it won't be a problem anymore.
 
 ### `TargetCharacterID`
 
@@ -257,7 +249,7 @@ Example:
 
 ### `Requirements`
 
-- Recommended value in version 0.7.0: `["None"]`
+- For a preset with no declared DLC dependency: `["None"]`
 - Reserved for preset requirement metadata.
 
 Example:
@@ -308,7 +300,7 @@ Example:
 
 ### `FacePath`
 
-- Required for `Custom` and `Costume` category.
+- Optional for `Custom` and `Costume` profiles. Omit it if there is no secondary face mesh.
 - Points to the secondary face mesh used by the character/costume setup.
 - Keep it paired with the intended body and in-game face, even if both face paths appear visually similar.
 
@@ -321,20 +313,9 @@ Example:
 }
 ```
 
-### `IconPath`
+### Preset icons
 
-- Required: yes
-- Points to a Texture asset used as preset icon metadata.
-- Use the complete `/Game/.../Asset.Asset` form.
-
-Example:
-
-
-```json
-{
-  "IconPath": "/Game/Art/UI/InGame/Img_Character/Signal/Img_Character_Signal_Astria_Unique_01.Img_Character_Signal_Astria_Unique_01"
-}
-```
+The parser requires an icon path for each profile. Use `CharacterIconPath` on Costume or Custom profiles and `WeaponIconPath` on Weapon profiles. These point to a cooked Texture object, not a PNG filename. Old `IconPath` fields are read for compatibility; use the typed fields in new profiles.
 
 ### `PhysicsAssetPath`
 
@@ -474,7 +455,7 @@ Example:
 
 - Required: no; use an empty array when unused.
 - Every entry contains `MorphName` and `Value`.
-- `Value` must be between `0.0` and `1.0`.
+- The default range is 0.0 to 1.0. If you declare Min and Max, Value must be within that range; test wider ranges on the actual mesh.
 - Morph names must exactly match morph targets contained in the selected Skeletal Mesh.
 
 Example:
@@ -501,9 +482,9 @@ Example:
     {
       "MorphName": "BodyShape_A",
       "Value": 0.75
-    }
+    },
     {
-      "MorphName": "Accessory_Open"
+      "MorphName": "Accessory_Open",
       "Value": 1.0
     }
   ]
@@ -579,7 +560,7 @@ Example:
   ],
   "BodyMorphTargets": [],
 
-  "IconPath": "/Game/Art/UI/InGame/Img_Character/Signal/Img_Character_Signal_Astria_Unique_01.Img_Character_Signal_Astria_Unique_01"
+  "CharacterIconPath": "/Game/MODS/HoverModsVault/DSDataBase/UI/Characters/DLC/Img_Character_Signal_Astria_Unique_01.Img_Character_Signal_Astria_Unique_01"
 }
 
 ```
@@ -700,4 +681,4 @@ Include a short readme
 
 ---
 
-[← Guide Home](https://github.com/Hoverbike51/DSMS-ModLoader) · [← Previous](03-Installing-presets.md) · [Next →](05-Creating-Advanced-JSON-presets.md)
+[Guide home](../README.md)

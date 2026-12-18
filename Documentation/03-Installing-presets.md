@@ -1,55 +1,25 @@
-# Install the `.pak` and JSON
+# Install the official pack or an individual mod
 
-## Install the asset PAK
+## Official presets v0.8.2
 
-Copy the final legacy PAK to the Windows directory:
-
-```text
-S:\SteamLibrary\steamapps\common\DragonSword  Awakening\DS\Content\Paks\~mods\DSMS_HMV_Astria_RedSwimsuit_P.pak
-```
-
-Replace the Steam library root with the user's real game location.
-
-## Install the JSON
-
-Recommended organization:
+1. [Install the runtime first](02-ModLoader-Installation.md) and close the game.
+2. If upgrading, back up your old official preset folders outside `HMV_DS_SELECTOR` before replacing them. Do not delete custom author folders or keep a second copy of the same official JSONs anywhere under the scanned root.
+3. Download [DSMS Official Presets v0.8.2](../Presets/DSMS_Official_Presets_v0.8.2.zip). Extract its **DS** folder into the game root (the folder already containing `DS`). Keep the subfolders intact. The archive's README and checksum manifest do not need to be copied into the game.
+4. Launch the game, select an unlocked character, press **F5**, and choose the matching preset. **F6** rescans JSON files during play; it does not replace a full restart after a PAK update.
 
 ```text
-HMV_DS_SELECTOR/
-`-- OtherAuthor/
-    `-- ModType/
-        `-- MyMod/
-            `-- DSMS-MyPreset.json
+DS\Content\Paks\~mods\HMV_DS_SELECTOR\
+    _BASEGAME\
+    _DLC\
 ```
 
-The folder names below `HMV_DS_SELECTOR` are organizational only. The selector scans all child folders recursively.
+The pack contains **96 active profiles** (57 costumes and 39 weapons) plus two archived Aria costume profiles with the suffix `.json.disabled`. Leave Rare 01 and Epic 01 disabled. An older copy ending in `.json` would still load: when upgrading, check that neither disabled costume has an active duplicate.
 
-Example Windows location:
+## Single custom mod
 
-```text
-S:\SteamLibrary\steamapps\common\DragonSword  Awakening\DS\Content\Paks\~mods\HMV_DS_SELECTOR\HoverModsVault\COSTUMES\Astria_RedSwimsuit\DSMS-HMV_Astria_RedSwimsuit.json
-```
+- Copy the author's `DSMS_*.pak`, if provided, to `DS\Content\Paks\~mods\`.
+- Copy the loose `DSMS-*.json` beneath `DS\Content\Paks\~mods\HMV_DS_SELECTOR\`. For example: `HMV_DS_SELECTOR\YourName\MyOutfit\DSMS-YourName-MyOutfit.json`.
+- Do not put loose profiles inside the PAK or next to the game executable. Subfolder names are for organization; the loader scans recursively. Each active `UniqueID` must be unique.
+- Select the character named by `TargetCharacterID` before applying a preset. Back up or move a preset outside the scanned root to uninstall it; if it added a PAK, remove only that mod's PAK with the game closed.
 
-To install a preset:
-
-1. Confirm that its filename begins with `DSMS-` and ends in `.json`.
-2. Copy `.json` file into a folder below `HMV_DS_SELECTOR`.
-3. Instal its associated custom `.pak` (if the JSON references custom assets) in `mods~`.
-4. Start or return to the loaded game world.
-5. Press **F5** to rescan without restarting the game, or restart the game.
-6. Press **F2**, to open/close the mod menu, choose the desired mod type, then select the mod preset.
-
-For `CUSTOM` and `COSTUME` profiles, first select the "in-game" character named by `TargetCharacterID`, then apply the right preset.\
-Target protection prevents a preset from being applied to the wrong character.
-
-Files ending in `.json.example` are documentation templates and are not loaded as active presets.\
-Copy the template and rename it to a filename such as `DSMS-ModAuthor-Character-Costume.json` before using it.
-
-> [!IMPORTANT]
-> If the `.json` file don't start with the exact `DSMS-` prefix, it will be ignored and reported in `UE4SS.log`.\
-> If the `.pak` file don't start with the exact `DSMS_` prefix, it will be ignored and reported in `UE4SS.log`.
-
----
-
-
-[← Guide Home](https://github.com/Hoverbike51/DSMS-ModLoader) · [← Previous](02-ModLoader-Installation.md) · [Next →](04-Creating-JSON-presets.md)
+[Make your first JSON](04-Creating-JSON-presets.md) · [Troubleshooting](06-Troubleshooting.md)

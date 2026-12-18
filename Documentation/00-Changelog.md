@@ -1,8 +1,16 @@
 # DSMS-ModLoader — Changelog
 
-Current stable version: **0.8.1**  
+Current preset pack: **0.8.2**
+
 Target game: **DragonSword: Awakening**  
 Profile format: **JSON v3**
+
+## 0.8.2 - Presets for DragonSword: Awakening 1.2.0
+
+- Updated the official preset pack for the Steam 1.2.0 game content. The ZIP has 57 active costume profiles and 39 active weapon profiles.
+- Includes new and revised official costume/weapon references and icon paths. A matching database PAK is needed to display the newest icons; the preset ZIP contains no runtime or PAK.
+- Preserved Aria Rare 01 and Epic 01 costume profiles as .json.disabled references. They are not active presets.
+- Updated the installation, first-preset walkthrough, troubleshooting, and Unreal 5.3 packaging guide; corrected the F5/F6 instructions and linked a JSON-only starter example.
 
 ## 0.8.1 — Optimisation Improvements
 
@@ -145,4 +153,4 @@ Profile format: **JSON v3**
 
 ---
 
-[← Guide Home](https://github.com/Hoverbike51/DSMS-ModLoader) · [Next →](01-Overview.md)
+[Guide home](../README.md)

@@ -1,99 +1,13 @@
-# Overview
-## DragonSword Mesh Selector
+# What DSMS does
 
+DSMS applies a loose JSON profile to an **existing playable character**. A profile can reuse assets already in the game or point to cooked assets from an author-supplied PAK.
 
-The menu can only be opened in UE World (after map loaded). Press **F5** to open or close it. Press **F6** to rescan the JSON library after adding or editing a preset.\
-The selector scans this mandatory directory recursively:
+- **Costume**: switch an outfit, with optional materials, secondary meshes, and physics.
+- **Custom**: apply a compatible custom appearance to an existing character. It does not create a new playable character slot.
+- **Weapon**: change weapon meshes or materials independently. Weapons with several parts need a matching entry for each part.
 
-Any folder created below that directory is scanned. This allows authors and users to organize presets without placing every JSON in one folder.
+**Base Game** and **DLC** are filters, not unlocks. A file being present in the game or listed as a preset does not mean the outfit is available through normal gameplay. Do not select content you do not own. Keep target protection enabled.
 
----
-# Reference Locations
+The selector discovers loose JSON files in subfolders of `DS\Content\Paks\~mods\HMV_DS_SELECTOR\`. **F5** opens or closes the menu in a loaded world; **F6** reloads JSON profiles. New or replaced PAKs and scripts should be tested after a full restart.
 
-## DSMS-Mod Loader version
-
-```text
-0.8.0
-```
-
-### JSON schema
-
-```text
-Version 3
-```
-
-### JSON filename prefix:
-```text
-DSMS-
-```
-
-### Loose JSON library root
-
-```text
-DS\Content\Paks\~mods\HMV_DS_SELECTOR\
-```
-
-### PAK filename prefix
-
-```text
-DSMS_
-```
-
-### Final PAK installation folder:
-
-```text
-DragonSword  Awakening\DS\Content\Paks\~mods\
-```
-
-### Blueprint LogicMod:
-
-```text
-DS\Content\Paks\LogicMods\HMV_DS_MeshSelector_UI.pak
-```
-
-### Custom Asset Organization
-
-All custom assets must be authored below a unique `/Game/MODS/` namespace.
-
-Required structure:
-
-```text
-/Game/MODS/Mod_Author/Mod_Name/
-/Game/MODS/Mod_Author/Mod_Name/Mesh/
-/Game/MODS/Mod_Author/Mod_Name/Materials/
-/Game/MODS/Mod_Author/Mod_Name/Textures/
-/Game/MODS/Mod_Author/Mod_Name/Icons/
-```
-
-On Unreal project, `/Game/` corresponds to the project's `Content` directory:
-
-```text
-Project/Content/MODS/Mod_Author/Mod_Name/
-Project/Content/MODS/Mod_Author/Mod_Name/Mesh/
-Project/Content/MODS/Mod_Author/Mod_Name/Materials/
-Project/Content/MODS/Mod_Author/Mod_Name/Textures/
-Project/Content/MODS/Mod_Author/Mod_Name/Icons/
-```
-
-Example:
-
-```text
-Content/
-`-- MODS/
-    `-- HoverMODSVault/
-        `-- Astria_Red_Swimsuit/
-            |-- Mesh/
-            |   `-- SK_Astria_Red_Swimsuit
-            |-- Materials/
-            |   |-- MI_Astria_Red_Swimsuit
-            |   `-- MI_Astria_Red_Skin
-            `-- Textures/
-            |   |-- T_Astria_Red_Swimsuit_D
-            |   `-- T_Astria_Red_Swimsuit_N
-            `-- Icons/
-                `-- T_Icon
-```
-
----
-
-[← Guide Home](https://github.com/Hoverbike51/DSMS-ModLoader) · [← Previous](00-Changelog.md) · [Next →](02-ModLoader-Installation.md)
+Start with an existing mesh and a small change. A custom model only needs a new PAK if you add cooked assets such as a new mesh, material or texture. [Installation](02-ModLoader-Installation.md) · [First JSON preset](04-Creating-JSON-presets.md) · [Path reference](../REFERENCE.md)

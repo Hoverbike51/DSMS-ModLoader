@@ -4,7 +4,7 @@
 
 # DragonSword: Awakening Custom Character & Costume PAK Guide
 
-## Unreal Engine 5.3 + DSMS-ModLoader 0.7.0
+## Unreal Engine 5.3 + DSMS preset pack 0.8.2
 
 This guide explains how to prepare an **Unreal Engine 5.3** project, import a custom Character or Costume, package the assets as a **legacy `.pak`**, create the matching **DSMS JSON v3 preset**, and install both files for DragonSword: Awakening.
 
@@ -25,7 +25,7 @@ This workflow is for:
 - Custom body and face Skeletal Meshes.
 - Custom textures and **Material Instances only**.
 - Optional Morph Targets, Physics Asset, and physics Animation Blueprint references.
-- DSMS-ModLoader **0.7.0** and JSON schema **v3**.
+- DSMS **v0.8.2 preset pack** and JSON schema **v3**.
 
 Each release contains two independent files:
 
@@ -34,7 +34,7 @@ YourCustomAssetMod.pak
 DSMS-YourPreset.json
 ```
 
-The `.pak` contains the cooked custom Unreal assets. The loose JSON tells DSMS 0.7.0 which assets to load and how to apply them.
+The `.pak` contains the cooked custom Unreal assets. The loose JSON tells DSMS which assets to load and how to apply them.
 
 ### Final installation example
 
@@ -63,7 +63,7 @@ DS\Content\Paks\~mods\HMV_DS_SELECTOR\
 ## 2. Required software
 
 - [DragonSword: Awakening](https://store.steampowered.com/app/4570720/DragonSword__Awakening/) for Windows.
-- [DSMS-ModLoader 0.7.0](https://github.com/Hoverbike51/DSMS-ModLoader) already installed and working.
+- [DSMS preset pack 0.8.2](https://github.com/Hoverbike51/DSMS-ModLoader) already installed and working.
 - [Unreal Engine 5.3](https://www.unrealengine.com/download).
 - [FModel](https://fmodel.app) or another asset browser for finding the original game paths.
 - [Blender](https://www.blender.org), Maya, or another DCC application when editing the model.
@@ -76,44 +76,44 @@ DragonSword modding uses several path formats. They are not interchangeable.
 
 | Path type | Separator | Example | Where it is used |
 |---|---:|---|---|
-| Windows filesystem path | `\` | `C:\UE_Modding\DragonSword\DS\Content\mods\HoverModsVault\Astria_RedSwimsuit\Mesh` | Explorer, file dialogs, command input/output files |
-| Unreal Content Browser path | `/` | `/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh` | Unreal Editor |
-| Unreal object path | `/` plus `.ObjectName` | `/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red` | DSMS JSON properties |
-| Internal PAK mount path | `/` | `../../../DS/Content/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.uasset` | PAK listing and mount verification |
+| Windows filesystem path | `\` | `C:\UE_Modding\DragonSword\DS\Content\MODS\HoverModsVault\Astria_RedSwimsuit\Mesh` | Explorer, file dialogs, command input/output files |
+| Unreal Content Browser path | `/` | `/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh` | Unreal Editor |
+| Unreal object path | `/` plus `.ObjectName` | `/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red` | DSMS JSON properties |
+| Internal PAK mount path | `/` | `../../../DS/Content/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.uasset` | PAK listing and mount verification |
 
 ### Rules
 
 1. Use backslashes for physical Windows locations.
 2. Use forward slashes for Unreal package paths and JSON object paths.
 3. Never paste `/Game/...` into Windows Explorer.
-4. Never use `C:\...` inside `BodyPath`, `FacePath`, `MaterialPath`, or `IconPath`.
+4. Never use `C:\...` inside `BodyPath`, `FacePath`, `MaterialPath`, or `CharacterIconPath`.
 5. Never put `.uasset` at the end of a JSON object path.
 6. A JSON object path normally repeats the asset name after a dot:
 
 ```text
-/Game/mods/Author/Mod/Mesh/SK_Body.SK_Body
+/Game/MODS/Author/Mod/Mesh/SK_Body.SK_Body
 ```
 
 7. Generated class paths, including a physics Animation Blueprint class, end in `_C`:
 
 ```text
-/Game/Design/DsCharacter/DsPhysics/PC/Astria/DsABP_Astria_SwimSuithysics.DsABP_Astria_SwimSuithysics_C
+/Game/Design/DsCharacter/DsPhysics/PC/Astria/DsABP_Astria_SwimSuit_Physics.DsABP_Astria_SwimSuit_Physics_C
 ```
 
 ### One asset shown in every relevant format
 
 ```text
 Windows source location:
-C:\UE_Modding\DragonSword\DS\Content\mods\HoverModsVault\Astria_RedSwimsuit\Mesh\SK_Astria_Red.uasset
+C:\UE_Modding\DragonSword\DS\Content\MODS\HoverModsVault\Astria_RedSwimsuit\Mesh\SK_Astria_Red.uasset
 
 Unreal Content Browser folder:
-/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh
+/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh
 
 JSON BodyPath:
-/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red
+/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red
 
 Expected PAK entry:
-../../../DS/Content/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.uasset
+../../../DS/Content/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.uasset
 ```
 
 ---
@@ -138,7 +138,7 @@ DS
 > Unreal will create the project in your Document
 
 ```text
-C:\Users\%USERPROFILE%\Documents\Unreal Projects\DS\DS.uproject
+%USERPROFILE%\Documents\Unreal Projects\DS\DS.uproject
 ```
 
 The project name matters. A project called `DS` produces the DragonSword-compatible mount root:
@@ -147,7 +147,7 @@ The project name matters. A project called `DS` produces the DragonSword-compati
 ../../../DS/Content/
 ```
 
-![UEB](https://github.com/Hoverbike51/DSMS-ModLoader/blob/main/Previews/Extra/Unrealroject_Browser_001.png)
+![UEB](../../Previews/Extra/Unreal_Project_Browser_001.png)
 
 
 If `[Core.System]` already exists, add only the setting below the existing heading. Do not create a duplicate heading.
@@ -170,7 +170,7 @@ Target Platform               Windows
 
 Compression is optional. Use the same choice consistently while testing and releasing.
 
-![PackageSetting](https://github.com/Hoverbike51/DSMS-ModLoader/blob/main/Previews/Extra/UEackaging_setting_001.png)
+![PackageSetting](../../Previews/Extra/UE_Packaging_setting_001.png)
 
 ---
 
@@ -179,13 +179,13 @@ Compression is optional. Use the same choice consistently while testing and rele
 Every distributable asset must be placed below:
 
 ```text
-/Game/mods/Mod_Author/Mod_Name/
+/Game/MODS/Mod_Author/Mod_Name/
 ```
 
 Recommended structure:
 
 ```text
-/Game/mods/HoverModsVault/Astria_RedSwimsuit/
+/Game/MODS/HoverModsVault/Astria_RedSwimsuit/
 
 |-- Mesh/
 |   |-- SK_Astria_Red
@@ -208,12 +208,12 @@ Recommended structure:
 These four subfolders are the public convention:
 
 ```text
-/Game/mods/Mod_Author/Mod_Name/Mesh
-/Game/mods/Mod_Author/Mod_Name/Materials
-/Game/mods/Mod_Author/Mod_Name/Textures
-/Game/mods/Mod_Author/Mod_Name/Icons
+/Game/MODS/Mod_Author/Mod_Name/Mesh
+/Game/MODS/Mod_Author/Mod_Name/Materials
+/Game/MODS/Mod_Author/Mod_Name/Textures
+/Game/MODS/Mod_Author/Mod_Name/Icons
 ```
-![ContentBroswer](https://github.com/Hoverbike51/DSMS-ModLoader/blob/main/Previews/Extra/Content_Browser_001.png)
+![ContentBroswer](../../Previews/Extra/Content_Browser_001.png)
 ---
 
 ## 6. Inspect the original DragonSword character first
@@ -249,7 +249,7 @@ Character icons:
 
 DragonSword characters commonly use separate body and face Skeletal Meshes. Do not assume that replacing only the body also replaces the face, makeup, eye material, or face Morph Targets.
 
-![Fmodel](https://github.com/Hoverbike51/DSMS-ModLoader/blob/main/Previews/Extra/Fmodel_search_001.png)
+![Fmodel](../../Previews/Extra/Fmodel_search_001.png)
 
 ---
 
@@ -288,7 +288,7 @@ Verify the face material slots independently from the body material slots.
 
 ### 7.3 Skeleton compatibility and the A-pose
 
-DSMS 0.7.0 applies an appearance to an existing DragonSword Pawn. It does not create a new Pawn or a new playable character slot.
+DSMS applies an appearance to an existing DragonSword Pawn. It does not create a new Pawn or a new playable character slot.
 
 For a reliable mod:
 
@@ -350,7 +350,7 @@ The JSON cannot create a material slot that does not exist in the cooked Skeleta
 
 Create each Material Instance below the mod's `Materials` folder and use the appropriate DragonSword parent Material reference.
 
-If the stock UE 5.3 project needs a local placeholder asset to resolve a vanilla reference, treat that placeholder as authoring-only. It must not be distributed. Verify the final PAK listing; if it contains a copied or placeholder game asset outside your `/Game/mods/Author/Mod/` namespace, do not release that PAK.
+If the stock UE 5.3 project needs a local placeholder asset to resolve a vanilla reference, treat that placeholder as authoring-only. It must not be distributed. Verify the final PAK listing; if it contains a copied or placeholder game asset outside your `/Game/MODS/Author/Mod/` namespace, do not release that PAK.
 
 ---
 
@@ -368,7 +368,7 @@ Epic documentation:
 1. Open the mod root folder, for example:
 
 ```text
-/Game/mods/HoverModsVault/Astria_RedSwimsuit
+/Game/MODS/HoverModsVault/Astria_RedSwimsuit
 ```
 
 2. Right-click in the Content Browser.
@@ -447,7 +447,7 @@ Run the UE 5.3 `UnrealPak.exe` in Command Prompt:
 Every distributable custom asset should be below:
 
 ```text
-../../../DS/Content/mods/HoverModsVault/Astria_RedSwimsuit/
+../../../DS/Content/MODS/HoverModsVault/Astria_RedSwimsuit/
 ```
 
 Reject the build if the PAK contains:
@@ -475,31 +475,35 @@ Example filename:
 DSMS-HMV_Astria_RedSwimsuit.json
 ```
 
-### 10.1 Complete custom Costume example
+### 10.1 Custom Costume authoring example
+
+The custom paths below illustrate assets you must cook yourself; no costume PAK is bundled here. First verify the unmodified official costume you intend to use as your reference. Where reusing a DLC asset, keep its declared requirement and test only with the DLC installed and owned.
 
 ```json
 {
   "Version": 3,
   "UniqueID": "hmv_astria_red_swimsuit",
   "DisplayName": "Astria - Red Swimsuit [HMV]",
+  "PresetName": "Astria",
+  "PresetVariant": "Red Swimsuit",
   "Type": "Costume",
   "TargetCharacterID": "Astria",
-  "Requirements": ["None"],
+  "Requirements": ["AstriaDLC"],
 
-  "PhysicsAssetPath": "/Game/Art/Character/Costume/DS_Astria/Astira_swimsuit_01/Mesh/ch_Astria_swimsuit_01_body_meshhysicsAsset.ch_Astria_swimsuit_01_body_meshhysicsAsset",
-  "PhysicsAnimBlueprintPath": "/Game/Design/DsCharacter/DsPhysics/PC/Astria/DsABP_Astria_SwimSuithysics.DsABP_Astria_SwimSuithysics_C",
+  "PhysicsAssetPath": "/Game/Art/Character/Costume/DS_Astria/Astira_swimsuit_01/Mesh/ch_Astria_swimsuit_01_body_mesh_PhysicsAsset.ch_Astria_swimsuit_01_body_mesh_PhysicsAsset",
+  "PhysicsAnimBlueprintPath": "/Game/Design/DsCharacter/DsPhysics/PC/Astria/DsABP_Astria_SwimSuit_Physics.DsABP_Astria_SwimSuit_Physics_C",
 
-  "FaceMorphPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red_IngameFace.SK_Astria_Red_IngameFace",
-  "FacePath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red_Face.SK_Astria_Red_Face",
+  "FaceMorphPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red_IngameFace.SK_Astria_Red_IngameFace",
+  "FacePath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red_Face.SK_Astria_Red_Face",
   "FaceClearMaterialOverrides": true,
   "FaceMaterials": [
     {
       "SlotIndex": 0,
-      "MaterialPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Face.MI_Astria_Red_Face"
+      "MaterialPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Face.MI_Astria_Red_Face"
     },
     {
       "SlotIndex": 1,
-      "MaterialPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Eyes.MI_Astria_Red_Eyes"
+      "MaterialPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Eyes.MI_Astria_Red_Eyes"
     }
   ],
   "FaceMorphTargets": [
@@ -509,16 +513,16 @@ DSMS-HMV_Astria_RedSwimsuit.json
     }
   ],
 
-  "BodyPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red",
+  "BodyPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Mesh/SK_Astria_Red.SK_Astria_Red",
   "BodyClearMaterialOverrides": true,
   "BodyMaterials": [
     {
       "SlotIndex": 0,
-      "MaterialPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Body.MI_Astria_Red_Body"
+      "MaterialPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Body.MI_Astria_Red_Body"
     },
     {
       "SlotIndex": 1,
-      "MaterialPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Skin.MI_Astria_Red_Skin"
+      "MaterialPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Materials/MI_Astria_Red_Skin.MI_Astria_Red_Skin"
     }
   ],
   "BodyMorphTargets": [
@@ -528,7 +532,7 @@ DSMS-HMV_Astria_RedSwimsuit.json
     }
   ],
 
-  "IconPath": "/Game/mods/HoverModsVault/Astria_RedSwimsuit/Textures/T_Astria_Red_Icon.T_Astria_Red_Icon"
+  "CharacterIconPath": "/Game/MODS/HoverModsVault/Astria_RedSwimsuit/Textures/T_Astria_Red_Icon.T_Astria_Red_Icon"
 }
 ```
 
@@ -543,7 +547,7 @@ Delete optional Morph Target entries when the mesh does not contain those Morph 
 | `DisplayName` | Text shown in the DSMS menu. |
 | `Type` | Use `Costume` or `Character` for this guide. |
 | `TargetCharacterID` | Exact intended playable character ID. Use the matching character for a public release. |
-| `Requirements` | Metadata array. `None` means no declared requirement; DSMS 0.7.0 does not enforce DLC ownership through this field. |
+| `Requirements` | Metadata array. `None` means no declared requirement; DSMS does not enforce DLC ownership through this field. |
 | `PhysicsAssetPath` | Body Physics Asset object path. |
 | `PhysicsAnimBlueprintPath` | Generated physics Anim Blueprint class path ending in `_C`. |
 | `FaceMorphPath` | In-game face Skeletal Mesh with Morph Targets. |
@@ -553,7 +557,7 @@ Delete optional Morph Target entries when the mesh does not contain those Morph 
 | `BodyPath` | Custom body Skeletal Mesh object path. |
 | `BodyMaterials` | Zero-based body material overrides. |
 | `BodyMorphTargets` | One or more body Morph Target names and values. |
-| `IconPath` | Texture object path used by the preset. |
+| `CharacterIconPath` | Texture object path used by the preset. |
 
 Use JSON syntax exactly:
 
@@ -572,9 +576,9 @@ Use JSON syntax exactly:
 Copy the final legacy PAK to the Windows directory:
 
 ```text
-S:\SteamLibrary\steamapps\common\DragonSword  Awakening\DS\Content\Paks\~mods\DSMS_Astria_RedSwimsuit.pak
+<GameRoot>\DS\Content\Paks\~mods\DSMS_Astria_RedSwimsuit.pak
 ```
-The `.pak` contains the cooked custom Unreal assets. The loose JSON tells DSMS 0.7.0 which assets to load and how to apply them.\
+The `.pak` contains the cooked custom Unreal assets. The loose JSON tells DSMS which assets to load and how to apply them.\
 
 The `DSMS_` PAK filename prefix is mandatory for DSMS runtime mounting. The comparison is
 case-insensitive, but using the exact uppercase spelling keeps releases consistent. PAKs without
@@ -597,10 +601,10 @@ HMV_DS_SELECTOR/
 Example Windows location:
 
 ```text
-S:\SteamLibrary\steamapps\common\DragonSword  Awakening\DS\Content\Paks\~mods\HMV_DS_SELECTOR\HoverModsVault\COSTUMES\Astria_RedSwimsuit\DSMS-HMV_Astria_RedSwimsuit.json
+<GameRoot>\DS\Content\Paks\~mods\HMV_DS_SELECTOR\HoverModsVault\COSTUMES\Astria_RedSwimsuit\DSMS-HMV_Astria_RedSwimsuit.json
 ```
 
-Do not place the JSON inside the PAK. DSMS 0.7.0 scans loose JSON files recursively.
+Do not place the JSON inside the PAK. DSMS scans loose JSON files recursively.
 
 ---
 
@@ -610,8 +614,8 @@ Do not place the JSON inside the PAK. DSMS 0.7.0 scans loose JSON files recursiv
 2. Start DragonSword.
 3. Load a save and wait until the playable world is fully loaded.
 4. Select the character named by `TargetCharacterID`.
-5. Press **F5** to rescan the DSMS JSON library when necessary.
-6. Press **F2** to open DSMS-ModLoader.
+5. Press **F6** to rescan the DSMS JSON library when necessary.
+6. Press **F5** to open DSMS-ModLoader.
 7. Select `Costume` or `Character`.
 8. Select the new preset.
 9. Close the menu and test:
@@ -656,7 +660,7 @@ Do not release a preset merely because the custom mesh appears once. Animation, 
 ### Preset appears but nothing changes
 
 - The PAK is not installed in `DS\Content\Paks\~mods`.
-- The PAK mount root is not `../../../Game/MODS/`.
+- The PAK mount root is not `../../../DS/Content/MODS/`.
 - A JSON object path contains a backslash.
 - The asset name after the dot is missing or misspelled.
 - The PAK was built with another project name.
@@ -668,7 +672,7 @@ Do not release a preset merely because the custom mesh appears once. Animation, 
 - Incompatible Skeleton or bone hierarchy.
 - Accidental extra root bone.
 - Wrong physics Animation Blueprint class.
-- Attempted inter-character replacement beyond the capabilities of DSMS 0.7.0.
+- Attempted inter-character replacement beyond the capabilities of DSMS.
 
 ### Body animates but secondary physics is static
 
@@ -697,7 +701,7 @@ Do not release a preset merely because the custom mesh appears once. Animation, 
 - The Primary Asset Label is in the wrong folder.
 - `Label Assets in My Directory` labels a folder that is too broad.
 - The same Chunk ID is used by unrelated labels.
-- Test assets were saved below `/Game/mods/Author/Mod_Name/`.
+- Test assets were saved below `/Game/MODS/Author/Mod_Name/`.
 
 ### Game crashes before the menu
 
@@ -716,11 +720,11 @@ Do not release a preset merely because the custom mesh appears once. Animation, 
 - [ ] Project opened and cooked in Unreal Engine 5.3.
 - [ ] Project name is exactly `DS`.
 - [ ] `CanUseUnversionedPropertySerialization=False` is set.
-- [ ] Packaging map is outside `/Game/mods/`.
+- [ ] Packaging map is outside `/Game/MODS/`.
 
 ### Assets
 
-- [ ] All distributable assets are below `/Game/mods/Mod_Author/Mod_Name/`.
+- [ ] All distributable assets are below `/Game/MODS/Mod_Author/Mod_Name/`.
 - [ ] Only `Mesh`, `Materials`, and `Textures` subfolders are used for release assets.
 - [ ] Material Instances only; no custom or copied master Materials.
 - [ ] No extracted vanilla asset is redistributed.
@@ -736,7 +740,7 @@ Do not release a preset merely because the custom mesh appears once. Animation, 
 - [ ] `Label Assets in My Directory` is enabled.
 - [ ] Asset Audit contains only the expected mod and dependencies.
 - [ ] Final release contains one legacy `.pak` and no `.utoc`/`.ucas`.
-- [ ] `UnrealPak -List` shows `../../../DS/Content/mods/Mod_Author/Mod_Name/`.
+- [ ] `UnrealPak -List` shows `../../../DS/Content/MODS/Mod_Author/Mod_Name/`.
 
 ### JSON
 
@@ -784,7 +788,7 @@ JSON filename prefix:
 DSMS-
 
 DSMS version:
-0.7.0
+0.8.2 (preset pack)
 
 JSON schema:
 Version 3

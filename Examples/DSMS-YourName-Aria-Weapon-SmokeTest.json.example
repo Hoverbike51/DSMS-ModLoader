@@ -1,0 +1,21 @@
+{
+  "Version": 3,
+  "UniqueID": "yourname_aria_weapon_smoke_test",
+  "DisplayName": "Aria - Weapon Smoke Test [Example]",
+  "PresetName": "Aria",
+  "PresetVariant": "Weapon Smoke Test",
+  "Type": "Weapon",
+  "TargetCharacterID": "Aria",
+  "Requirements": [
+    "None"
+  ],
+  "WeaponPath": "/Game/Art/Weapon/Player/Aria/ch_aria_mesh_wp.ch_aria_mesh_wp",
+  "WeaponClearMaterialOverrides": true,
+  "WeaponMaterials": [
+    {
+      "SlotIndex": 0,
+      "MaterialPath": "/Game/Art/Character/Player/DS_Aria/Materials/ch_aria_base_wp_mi.ch_aria_base_wp_mi"
+    }
+  ],
+  "WeaponIconPath": "/Game/MODS/HoverModsVault/DSDataBase/UI/Weapons/Aria_Weapon.Aria_Weapon"
+}
