@@ -1,5 +1,11 @@
 ![DragonSword Mesh Selector mod loader cover](Previews/HMV_DSMS_ModLoader_cover_b.png)
 
+<p align="center">
+  <a href="https://www.patreon.com/cw/Hoverbike"><img src="https://img.shields.io/badge/Support-Patreon-orange?logo=patreon&amp;style=for-the-badge" alt="Support on Patreon"></a>
+  <a href="https://hoverbike.crd.co"><img src="https://img.shields.io/badge/Hoverbike-Website-teal?logo=carrd&amp;style=for-the-badge" alt="Hoverbike's website"></a>
+  <a href="https://ayakamods.com/mods/dsms-mod-loader.3661/"><img src="https://img.shields.io/badge/Download-AyakaMods-blue?style=for-the-badge" alt="Download on AyakaMods"></a>
+</p>
+
 # DSMS Mod Loader for DragonSword: Awakening
 
 Switch outfits, weapon appearances, and custom meshes **in game** without replacing the original game packages. Try a ready-made preset first, then build your own from a small JSON file. Your first JSON-only test does not require Unreal Editor.
