@@ -45,6 +45,4 @@ Use the loader in solo play and use only characters and DLC you already own or h
 | Diagnose a missing mod or animation failure | [Troubleshooting](Documentation/06-Troubleshooting.md) |
 | Check release changes or installation paths | [Changelog](Documentation/00-Changelog.md) · [Path reference](REFERENCE.md) |
 
-[DSMS Preset Studio](https://github.com/Hoverbike51/DSMS-Preset-Studio) is an optional desktop editor and validator. Share reproducible issues with the game build, loader version and relevant log excerpt in [GitHub Issues](https://github.com/Hoverbike51/DSMS-ModLoader/issues).
-
 [HoverMods Vault](https://hoverbike.crd.co) · [Support on Patreon](https://www.patreon.com/cw/Hoverbike)
