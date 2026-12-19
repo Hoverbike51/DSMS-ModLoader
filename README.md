@@ -21,9 +21,9 @@ Switch outfits, weapon appearances, and custom meshes **in game** without replac
 >
 > The preset ZIP is **not the loader**. Get the runtime separately from [GitHub Releases](https://github.com/Hoverbike51/DSMS-ModLoader/releases) or [AyakaMods](https://ayakamods.com/mods/dsms-mod-loader.3661/). Check the version on the download page; the preset pack can ship ahead of a runtime mirror. Do not assume an older runtime or database PAK includes the latest DLC-specific behavior and icons.
 
-![DSMS Mod Loader in game with the gold-and-parchment theme](Previews/DSMS-Patreon-Theme-Preview.png)
+![DSMS Mod Loader v0.9 in game with the default skin](Previews/DSMS-Default-Skin-Preview.jpg)
 
-**The theme shown here is available exclusively on [Patreon](https://www.patreon.com/cw/Hoverbike).** The standard Mod Loader and preset pack are separate; Patreon is not required to use them.
+The screenshot shows the default skin. An optional Mod Loader skin is available on [Patreon](https://www.patreon.com/cw/Hoverbike).
 
 ## What's new in v0.9
 
