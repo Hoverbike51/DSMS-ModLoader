@@ -1,4 +1,4 @@
-# v0.8.2 path and shortcut reference
+# v0.9 path and shortcut reference
 
 All disk paths below are relative to the **game root**, the Steam folder containing `DS`.
 
@@ -14,6 +14,8 @@ All disk paths below are relative to the **game root**, the Steam folder contain
 | Temporarily disabled profile | `DSMS-YourPreset.json.disabled` |
 | Open/close menu after a map loads | **F5** |
 | Rescan JSON | **F6** |
+| Active character filter | **CURRENT** (not a JSON Type) |
+| v0.9 local outfit/weapon preferences | DSMS-resume-1.dat and DSMS-resume-2.dat under HMV_DS_SELECTOR |
 
 Unreal object paths are **not Windows paths**: `/Game/MODS/YourName/MyMod/Mesh/SK_MyMesh.SK_MyMesh` maps to a package below the project's `Content/MODS/YourName/MyMod/`. Preserve case, and use the exact object name. Generated Blueprint class paths normally end with `_C`.
 

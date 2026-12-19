@@ -7,7 +7,7 @@
 3. In a playable world, select **Aria**, press **F6**, then **F5** and choose **Weapon → Aria - Weapon Smoke Test [Example]**. It reuses Aria's default bow and material from the official pack, so expect a new menu entry, not a new visual. Check the log for successful application.
 4. To make your first visible mod, start from this working preset. Swap only the verified mesh or only the material slots. If you add your own assets, follow the [Unreal 5.3 PAK workflow](EXTRA/Unreal-Route-Full.md). Reuse original game object paths where appropriate; don't redistribute game assets.
 
-The example uses native game assets and needs only the loader's shared icon database, not an additional custom PAK. Everything below using `ModAuthor`, `ExampleAuthor`, or `ModName` is an **authoring example**: replace those paths with actual cooked assets before testing. The official v0.8.2 ZIP does not contain an `_EXAMPLES` folder.
+The example uses native game assets and needs only the loader's shared icon database, not an additional custom PAK. Everything below using `ModAuthor`, `ExampleAuthor`, or `ModName` is an **authoring example**: replace those paths with actual cooked assets before testing. The official v0.9 ZIP does not contain an `_EXAMPLES` folder.
 
 ## 4.1 Complete JSON v3 template
 

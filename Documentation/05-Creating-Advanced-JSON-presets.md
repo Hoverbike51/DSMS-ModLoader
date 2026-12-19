@@ -3,7 +3,7 @@
 
 ## Choose the smallest suitable JSON variant
 
-Start from an existing working profile or the [JSON-only walkthrough](04-Creating-JSON-presets.md). ExampleAuthor paths and example IDs below are placeholders; the JSON syntax does not supply the assets. The v0.8.2 pack is a source of examples with real shipped object paths. Do not copy its UniqueID into an active duplicate.
+Start from an existing working profile or the [JSON-only walkthrough](04-Creating-JSON-presets.md). ExampleAuthor paths and example IDs below are placeholders; the JSON syntax does not supply the assets. The v0.9 pack is a source of examples with real shipped object paths. Do not copy its UniqueID into an active duplicate.
 
 Do not copy every optional property into every preset. Start with the smallest variant that solves the asset's real structure.
 
@@ -215,7 +215,7 @@ The auxiliary mesh must be compatible with the leader pose used by the target ch
 
 ## Overlay, auxiliary components, and dedicated outlines
 
-- **BodyOverlayMaterialPath** applies an overlay Material Instance to the existing body. It does not create a second mesh. The v0.8.2 Aria Bunny presets demonstrate the overlay alongside a dedicated outline; omit it when your mod does not need it and check that switching back restores the original overlay.
+- **BodyOverlayMaterialPath** applies an overlay Material Instance to the existing body. It does not create a second mesh. The v0.9 Aria Bunny presets demonstrate the overlay alongside a dedicated outline; omit it when your mod does not need it and check that switching back restores the original overlay.
 - **AuxiliarySpawnOnly** requests a separate auxiliary component instead of reusing a native one. Some shipped variants use it for an accessory. Validate the accessory attachment and cleanup across character and map changes.
 - A dedicated outline mesh is not a second normally shaded body. Match every outline material slot, and don't use a full-body duplicate to hide a UV or material problem.
 

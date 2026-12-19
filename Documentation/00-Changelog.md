@@ -1,9 +1,19 @@
 # DSMS-ModLoader — Changelog
 
-Current preset pack: **0.8.2**
+Current runtime: **0.9**
+
+Current preset pack: **0.9**
 
 Target game: **DragonSword: Awakening**  
 Profile format: **JSON v3**
+
+## 0.9 - Character-aware presets and session restore
+
+- **Runtime:** CURRENT filters profiles for the active character. Reopening the selector or reloading JSON with F6 refreshes the character context.
+- **Runtime:** Saves the last applied outfit and weapon preset by character and restores them when the character is ready. This does not change the preset JSON or the game save. Team selection previews are unchanged.
+- **Runtime:** Live Outline and Weapon toggles are checked to show, unchecked to hide. These controls are session-only. The standard runtime ships with the default theme.
+- **Preset pack:** 57 costumes and 39 weapons. Phantom Thief of Dawn uses separate body and face outlines; No Mask uses its own silhouette and face material. The pack excludes custom profiles and keeps Aria Rare 01 and Epic 01 inactive.
+- **Distribution:** the official preset ZIP contains no scripts or PAKs. The matching v0.9 runtime and shared 899 icon database are installed separately.
 
 ## 0.8.2 - Presets for DragonSword: Awakening 1.2.0
 

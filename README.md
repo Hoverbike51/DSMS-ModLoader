@@ -10,14 +10,14 @@
 
 Switch outfits, weapon appearances, and custom meshes **in game** without replacing the original game packages. Try a ready-made preset first, then build your own from a small JSON file. Your first JSON-only test does not require Unreal Editor.
 
-**Preset pack: v0.8.2 · Game target: Windows / Steam 1.2.0 · Profiles: JSON v3**
+**Preset pack: v0.9 · Game target: Windows / Steam 1.2.0 · Profiles: JSON v3**
 
-[Install the loader](Documentation/02-ModLoader-Installation.md) · [Download presets v0.8.2](Presets/DSMS_Official_Presets_v0.8.2.zip) · [Make your first preset](Documentation/04-Creating-JSON-presets.md)
+[Install the loader](Documentation/02-ModLoader-Installation.md) · [Download presets v0.9](Presets/DSMS_Official_Presets_v0.9.zip) · [Make your first preset](Documentation/04-Creating-JSON-presets.md)
 
 > [!IMPORTANT]
-> Download the latest JSON preset pack [Here](Presets/DSMS_Official_Presets_v0.8.2.zip) (**v0.8.2**).
+> Download the latest JSON preset pack [Here](Presets/DSMS_Official_Presets_v0.9.zip) (**v0.9**).
 >
-> **Older versions:** [v0.8.1](Presets/DSMS_Official_Presets_v0.8.1.zip) | [v0.8.0](Presets/DSMS_Official_Presets_v0.8.0.zip) | [v0.7.2](Presets/DSMS_Official_Presets_v0.7.2.zip) | [v0.7.1](Presets/DSMS_Official_Presets_v0.7.1.zip) | [v0.7.0](Presets/DSMS_Official_Presets_v0.7.0.zip)
+> **Older versions:** [v0.8.2](Presets/DSMS_Official_Presets_v0.8.2.zip) | [v0.8.1](Presets/DSMS_Official_Presets_v0.8.1.zip) | [v0.8.0](Presets/DSMS_Official_Presets_v0.8.0.zip) | [v0.7.2](Presets/DSMS_Official_Presets_v0.7.2.zip) | [v0.7.1](Presets/DSMS_Official_Presets_v0.7.1.zip) | [v0.7.0](Presets/DSMS_Official_Presets_v0.7.0.zip)
 >
 > The preset ZIP is **not the loader**. Get the runtime separately from [GitHub Releases](https://github.com/Hoverbike51/DSMS-ModLoader/releases) or [AyakaMods](https://ayakamods.com/mods/dsms-mod-loader.3661/). Check the version on the download page; the preset pack can ship ahead of a runtime mirror. Do not assume an older runtime or database PAK includes the latest DLC-specific behavior and icons.
 
@@ -25,10 +25,16 @@ Switch outfits, weapon appearances, and custom meshes **in game** without replac
 
 **The theme shown here is available exclusively on [Patreon](https://www.patreon.com/cw/Hoverbike).** The standard Mod Loader and preset pack are separate; Patreon is not required to use them.
 
+## What's new in v0.9
+
+- **CURRENT** shows profiles for the active character.
+- Outfit and weapon presets restore independently across sessions when the character is ready.
+- Toggle supported outlines and weapon visibility in the Details panel, alongside live morph sliders and icon previews.
+
 ## Try it in game
 
 1. [Install the runtime and preset pack](Documentation/02-ModLoader-Installation.md). Start the game and load a save into a playable world.
-2. Select a character already unlocked in your save. Press **F5**, choose **Costume**, then pick that character's **Main Outfit** to confirm the selector applies it.
+2. Select a character already unlocked in your save. Press **F5**, choose **CURRENT** (v0.9) or **Costume**, then pick that character's **Main Outfit** to confirm the selector applies it.
 3. Press **F5** to close the panel. Press **F6** after editing or adding a JSON. **Restart the game after replacing a PAK or Lua files.**
 
 Use the loader in solo play and use only characters and DLC you already own or have unlocked. Leave target protection enabled.

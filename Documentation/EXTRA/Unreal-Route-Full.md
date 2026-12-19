@@ -25,7 +25,7 @@ This workflow is for:
 - Custom body and face Skeletal Meshes.
 - Custom textures and **Material Instances only**.
 - Optional Morph Targets, Physics Asset, and physics Animation Blueprint references.
-- DSMS **v0.8.2 preset pack** and JSON schema **v3**.
+- DSMS **v0.9 preset pack** and JSON schema **v3**.
 
 Each release contains two independent files:
 

@@ -1,6 +1,6 @@
 # Install the loader on Windows
 
-Test target for the v0.8.2 preset pack: **DragonSword: Awakening 1.2.0 (Steam)**. Close the game and back up your saves before testing mods. Keep any unrelated mods and custom presets outside the scope of an update.
+Test target for the v0.9 preset pack: **DragonSword: Awakening 1.2.0 (Steam)**. Close the game and back up your saves before testing mods. Keep any unrelated mods and custom presets outside the scope of an update.
 
 ## 1. Identify the game root
 
@@ -21,10 +21,12 @@ DS\Content\Paks\LogicMods\HMV_DS_MeshSelector_UI.pak
 DS\Content\Paks\~mods\DSMS_HMV_899_DATABASE.pak
 ```
 
-The LogicMod PAK provides the menu and belongs in **LogicMods**. The matching database PAK supplies shared UI textures and belongs in **~mods**. Use the database provided with the runtime/update you are testing; an older database can show generic or missing icons even when a preset applies.
+The LogicMod PAK provides the menu and belongs in **LogicMods**. The matching database PAK supplies shared UI textures and belongs in **~mods**. Keep only one copy of the database PAK under ~mods, including its subfolders. Use the database provided with the runtime/update you are testing; an older database can show generic or missing icons even when a preset applies.
 
 ## 3. Add profiles and smoke-test
 
-Install the [v0.8.2 preset pack](../Presets/DSMS_Official_Presets_v0.8.2.zip) as described in [Installing presets](03-Installing-presets.md). Start the game, load a playable world, select an unlocked character and press **F5**. Apply its **Main Outfit**. The default outfit may look unchanged: it is a control test for successful application, not a visual showcase. If needed, look for `Applied` and `Post-apply verification` in `DS\Binaries\Win64\ue4ss\UE4SS.log`.
+Install the [v0.9 preset pack](../Presets/DSMS_Official_Presets_v0.9.zip) as described in [Installing presets](03-Installing-presets.md). Start the game, load a playable world, select an unlocked character and press **F5**. Apply its **Main Outfit**. The default outfit may look unchanged: it is a control test for successful application, not a visual showcase. If needed, look for `Applied` and `Post-apply verification` in `DS\Binaries\Win64\ue4ss\UE4SS.log`.
+
+The v0.9 runtime is the default-theme edition. The presets and documentation are on GitHub; check the runtime download page separately for the matching archive.
 
 If F5 does nothing, check the script and LogicMod paths before editing any JSON. See [Troubleshooting](06-Troubleshooting.md).
